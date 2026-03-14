@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RoboFlow | Kinetic Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-slate-950 text-slate-200 overflow-hidden font-mono">
+    <div class="flex h-screen">
+        <aside class="w-80 border-r border-slate-800 p-6 flex flex-col gap-6 bg-slate-900/50 z-10">
+            <div>
+                <h1 class="text-cyan-400 font-bold text-xl tracking-tighter">ROBO<span class="text-white">FLOW</span></h1>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-xs font-bold text-slate-400">TARGET DESTINATION</label>
+                <div class="flex gap-2 text-sm">
+                    <input id="destX" type="number" value="0" class="w-1/2 bg-slate-900 border border-slate-700 p-2 rounded text-cyan-400">
+                    <input id="destY" type="number" value="0" class="w-1/2 bg-slate-900 border border-slate-700 p-2 rounded text-cyan-400">
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-xs font-bold text-slate-400">ROBOT START POINTS</label>
+                <textarea id="robotJson" class="w-full h-48 bg-slate-900 border border-slate-700 p-2 text-[10px] text-emerald-400 rounded outline-none">
+[
+  {"id": 1, "x": 10, "y": 5},
+  {"id": 2, "x": -8, "y": 3},
+  {"id": 3, "x": 5, "y": -7}
+]</textarea>
+            </div>
+
+            <button onclick="calculateFlow()" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 rounded-lg transition-all active:scale-95">
+                EXECUTE SEQUENCE
+            </button>
+
+            <div id="statusList" class="flex-1 overflow-y-auto space-y-2 border-t border-slate-800 pt-4">
+                <p class="text-[10px] text-slate-500 italic">Waiting...</p>
+            </div>
+        </aside>
+
+        <main class="flex-1 relative flex items-center justify-center p-10">
+            <div id="clock" class="absolute top-8 right-8 text-3xl font-bold text-amber-500">T: 0s</div>
+            <canvas id="grid" width="800" height="800" class="border border-slate-800 rounded-2xl shadow-2xl"></canvas>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

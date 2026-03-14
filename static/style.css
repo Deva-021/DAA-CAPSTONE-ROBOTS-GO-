@@ -1,0 +1,16 @@
+#grid {
+    background-color: #020617;
+    background-image: radial-gradient(#1e293b 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+input:focus, textarea:focus {
+    border-color: #22d3ee;
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.2);
+    outline: none;
+}
+
+#clock {
+    text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+    font-weight: bold;
+}
